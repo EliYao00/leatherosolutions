@@ -80,5 +80,6 @@ quoteForm.addEventListener('submit',event=>{
   document.querySelector('#quote-status').textContent='Sending your inquiry...';
 });
 ['#customer-name','#customer-area','#repair-description'].forEach(id=>document.querySelector(id).addEventListener('input',event=>event.target.setCustomValidity('')));
-window.addEventListener('pagehide',()=>previewUrls.forEach(url=>URL.revokeObjectURL(url)));
+if(new URLSearchParams(location.search).has('submission_id')){const st=document.querySelector('#quote-status');st.textContent='Thank you - your request has been sent. We will get back to you by email or phone.';st.focus()} 
+  window.addEventListener('pagehide',()=>previewUrls.forEach(url=>URL.revokeObjectURL(url)));
 </script></body></html>
