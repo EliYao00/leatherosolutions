@@ -40,11 +40,7 @@ document.querySelector('.dialog-close').addEventListener('click',()=>dialog.clos
 const menu=document.querySelector('.menu-toggle');menu.addEventListener('click',()=>{const open=document.querySelector('.nav').classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.nav').classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 </script><script>// Add your real photos here. Paths are relative to this HTML file.
 // Example: before: 'images/seat-before.jpg', after: 'images/seat-after.jpg'
-const repairCases = {
-  exterior: { before: '', after: '', description: '' },
-  interior: { before: '', after: '', description: '' },
-  furniture: { before: '', after: '', description: '' }
-};
+const repairCases = { exterior: { before: 'images/exterior-before.jpg', after: 'images/exterior-after.jpg', description: 'Scuffs and paint chips on the front wheel arch and bumper corner, repaired and refinished to match the original finish.' }, interior: { before: 'images/interior-before.jpg', after: 'images/interior-after.jpg', description: 'Scratch on the interior door panel edge repaired, with the texture and colour matched to the surrounding trim.' }, furniture: { before: 'images/furniture-before.jpg', after: 'images/furniture-after.jpg', description: 'Worn, creased bolster on a cream Ferrari leather seat restored and refinished for an even colour and finish.' } };
 const categoryNames = {exterior:'Exterior',interior:'Interior',furniture:'Leather & Furniture'};
 const galleryTabs = Array.from(document.querySelectorAll('[data-category]'));
 function showPlaceholder(slot, failed=false) {
